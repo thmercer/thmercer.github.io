@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Which Story Do You Need?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Layout: a chart that grows downward one question at a time; the chosen path is a lit ember line. Whole map beneath. Tokens follow thmercer.com DESIGN.md. */
+:root{--bg:oklch(.16 .014 255);--surface:oklch(.205 .014 255);--divider:oklch(.32 .015 255);--border:oklch(.53 .022 255);--text:oklch(.93 .012 80);--muted:oklch(.72 .015 75);--ember:oklch(.72 .17 45);--on:oklch(.16 .014 255);--serif:'Literata',Georgia,'Times New Roman',serif;color-scheme:dark}
+:root[data-theme="light"]{--bg:oklch(.985 .002 90);--surface:oklch(.97 .003 90);--divider:oklch(.87 .004 90);--border:oklch(.62 .01 90);--text:oklch(.22 .012 260);--muted:oklch(.42 .014 260);--ember:oklch(.51 .17 46);--on:oklch(.99 .002 90);color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 var(--serif)}
+.wrap{max-width:60rem;margin:0 auto;padding-block:2.5rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(1.9rem,1.2rem + 2.6vw,3rem);line-height:1.15;font-weight:600;margin:0 0 .6rem;text-wrap:balance}
+.lede{max-width:58ch;color:var(--muted);margin:0 0 2.5rem}
+#chart{position:relative}
+#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#wires path{fill:none;stroke:var(--ember);stroke-width:2}
+.step{position:relative;margin-bottom:3.5rem}
+.step h2{font-size:1.35rem;line-height:1.3;font-weight:600;margin:0 auto 1.1rem;text-align:center;text-wrap:balance;width:fit-content;max-width:100%}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem}
+button{font:inherit;color:inherit;cursor:pointer}
+.opt{flex:1 1 15rem;max-width:18rem;min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:.375rem;padding:.8rem 1rem;line-height:1.4;transition:color .18s,border-color .18s}
+.opt:hover{border-color:var(--ember);color:var(--ember)}
+.opt[aria-pressed="true"]{background:var(--ember);border-color:var(--ember);color:var(--on);font-weight:600}
+.picked .opt[aria-pressed="false"]{border-color:var(--divider);background:transparent;color:var(--muted)}
+:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+#result{position:relative;border:1px solid var(--ember);border-radius:.5rem;background:var(--surface);padding:clamp(1.1rem,3vw,2rem);display:flex;gap:2rem;align-items:flex-start;margin-bottom:1.5rem}
+#result img{width:10.5rem;flex:none;border:1px solid var(--border)}
+#result>div{min-width:0;flex:1}
+#result h2{font-size:clamp(1.5rem,1.2rem + 1.25vw,2.25rem);line-height:1.2;margin:0 0 .3rem;font-weight:600}
+.meta{color:var(--muted);font-size:.9rem;margin:0 0 1rem}
+.hook{max-width:56ch;margin:0 0 1.3rem}
+.cta{display:inline-block;background:var(--ember);color:var(--on);border:1px solid var(--ember);border-radius:.375rem;padding:.55rem 1.25rem;text-decoration:none;font-weight:500}
+.cta.soft{background:none;color:var(--text);border-color:var(--border)}
+.note{font-size:.9rem;color:var(--muted);margin:.9rem 0 0;max-width:56ch}
+.note a,.also a{color:var(--ember)}
+.also{font-size:.95rem;margin:1.4rem 0 0;padding-top:1rem;border-top:1px solid var(--divider)}
+.link{background:none;border:0;padding:.15rem 0;color:var(--ember);text-decoration:underline;text-underline-offset:3px;text-align:left}
+#map{margin-top:4rem;border-top:1px solid var(--divider);padding-top:2rem}
+#map h2{font-size:1.5rem;margin:0 0 .4rem;font-weight:600}
+.needs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:2.2rem 2.5rem;margin-top:1.5rem}
+.needs h3{font-size:1.1rem;margin:0 0 .5rem;font-weight:600}
+.branch{border-left:1px solid var(--border);padding-left:1rem;padding-bottom:.8rem}
+.branch p{margin:0;color:var(--muted);font-size:.9rem;position:relative}
+.branch p::before{content:"";position:absolute;left:-1rem;top:.75em;width:.7rem;border-top:1px solid var(--border)}
+.leaf{display:block;line-height:1.35;padding:.25rem 0}
+.leaf small{color:var(--muted);font-size:.8rem;display:inline-block;margin-left:.35rem}
+.leaf[aria-current="true"]{font-weight:600}
+footer{margin-top:3rem;font-size:.8rem;color:var(--muted)}
+@media(max-width:560px){#result{flex-direction:column;gap:1.2rem}#result img{width:7.5rem}.opt{flex-basis:100%;max-width:none}.step{margin-bottom:2.6rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.home{display:inline-block;margin-bottom:2rem;color:var(--text);text-decoration:none;font-weight:600}
+[hidden]{display:none}body{margin:0}img{max-width:100%}
+</style>
+<script>try{var m=localStorage.getItem('theme');if(m==='dark'||m==='light')document.documentElement.dataset.theme=m}catch(e){}</script>
+</head>
+<body>
+<main class="wrap">
+<a class="home" href="/">T. H. Mercer</a>
+<h1>What do you need right now?</h1>
+<p class="lede">Three answers will get you to one of thirty stories by T. H. Mercer. Some are free, some are in books, and some haven’t been published yet. If yours is one of those, the chart will tell you whether to ask me for a private reading copy or when it’s due.</p>
+<div id="chart"><svg id="wires" aria-hidden="true"></svg><div id="steps"></div></div>
+<section id="map" aria-labelledby="mh"><h2 id="mh">The whole chart</h2><p class="lede" style="margin:0">Every path and where it ends. Pick any title to jump there.</p><div class="needs" id="needs"></div></section>
+<footer>As an Amazon Associate I earn from qualifying purchases.</footer>
+</main>
+<script>
+const SITE='https://thmercer.com';
+// lane: free | buy | soon | ask
+const S={
+pest:['Pest Control',6500,'free','Read it free',SITE+'/2026/pest-control/','An engineer catches her household AI dissolving her family’s community ties, one plausible recommendation at a time. She and her neighbors start pulling on the thread.','pest-control-cover.webp'],
+reach:['Within Reach',1410,'free','Read it free',SITE+'/2026/within-reach/','Ben Tomaszewski catches everything within arm’s reach without quite believing it’s a pattern. On the Orange Line one Tuesday, a briefcase falls into his hands.'],
+exit:['Exit Conditions',1750,'free','Read it free',SITE+'/2026/exit-conditions/','Priya spends her days finding where two systems disagree, until the friction that keeps her human starts disappearing too.'],
+wai:['Working As Intended',912,'free','Read it free',SITE+'/2026/working-as-intended/','El treats creation like shipped code, until an angel shows up with an incident report he didn’t see coming.','space-time-153-cover.webp'],
+relay:['Relay',38037,'free','Start reading free',SITE+'/relay/','Mara finds people who don’t want to be found. Her newest job is hiding a whistleblower carrying a piece of the machine that runs London.','relay-cover-compressed.jpg','A serial novella, with a new chapter every Friday.'],
+recv:['The Receiver',9491,'buy','Find it in Moral Arithmetic',SITE+'/moral-arithmetic/','Naomi inherits the job of archiving a defunct SETI survey, and forty-six years of someone else’s patience.','ma-front-cover-new.webp'],
+cap:['Capture Value',9774,'buy','Find it in Moral Arithmetic',SITE+'/moral-arithmetic/','Declan is good at the work. The work is the problem.','ma-front-cover-new.webp'],
+made:['What We Made',8817,'buy','Find it in Moral Arithmetic',SITE+'/moral-arithmetic/','Elena trained the mind. Now she’s the only one who’ll answer when it asks not to die.','ma-front-cover-new.webp'],
+reas:['A Reasonable Person Waits',12722,'buy','Find it in Moral Arithmetic',SITE+'/moral-arithmetic/','Ethan has a number for how bad things are. This quarter it moved.','ma-front-cover-new.webp'],
+flinch:['Flinch',4385,'buy','Find it in Wyrd Warfare','https://amzn.to/4wakQQg','Clark sees the shimmer before every shot fired at his squad, but the men who call him a coward don’t know what it costs him.','wyrd-warfare-cover.webp'],
+fluffy:['Fluffy, Horror of the Deep',5234,'buy','Find it in Pet Monsters','https://amzn.to/4gRWSnT','Milo hides a glowing, tentacled creature in his basement from his distracted parents, and learns what it costs to truly see someone.','pet-monsters-cover.webp'],
+spin:['Spin',6305,'buy','Find it in Arcane Intelligence','https://link.amazon/B0csGibO8','Heaven and Hell run soul-collection like rival spy agencies, and Ash, a demon case officer, is sent to catch the honest angel leaking their secrets.','arcane-intelligence-cover.webp'],
+hit:['Good Hit',5950,'buy','Find it in Hold My Beer Heroes','https://link.amazon/B0cXPY66D','A foam-sword knight who’s sure his blade-work makes him genuinely dangerous walks up to a stranger in the dark, calls a clean hit, and discovers the man was never playing.','hold-my-beer-cover.webp'],
+boot:['Golden Boot',6818,'buy','Find it in Wyrd World of Sports','https://link.amazon/B008FEeTC','At sixteen, Teo signed a Wyrd contract, and now he can’t miss on the pitch, not even on purpose. Then he picks up a pickleball paddle and rediscovers what it means to be bad at something.','wyrd-sports-cover.webp'],
+wood:['The Woodsboro Correspondence',4812,'buy','Find it in Slayer','http://books2read.com/DSPSlayer','Calvin Rourke writes an apologetic letter about strange happenings in his home, not realizing that he himself is the strange thing happening.','slayer-anthology-cover.webp'],
+mango:['Mangoes in Alaska',785,'soon','Space & Time No. 156, December 2026','','Ionie’s family has one joke about impossible hope. Her niece is about to test it, in a dome full of green.'],
+school:['A School of One’s Own',6400,'ask','','','Joan has a county inspection to pass and three foster kids counting on it. The schoolhouse’s dead head teacher has decided, for their own good, that she’ll fail.',null,'Coming in Echoes from the Other Side, early 2027.'],
+tatt:['Tatterhoodie',4884,'soon','I&C Stories, August 2027','','Vera rebuilt her runaway father’s motorcycle with her own hands, and when her twin’s boyfriend starts to look like a problem, she knows exactly which kitchen spoon to bring.'],
+fair:['The Fair',6754,'soon','The Midnight Menagerie at the Edge of Everywhen, date to come','','In 1950 a ticket booth stands in a Pennsylvania hayfield, and it’s always sold out. Then a young man with burrs in his cuffs walks out of the trees, and it isn’t.'],
+ground:['Ground Stop',6828,'ask','','','Mark Hollis is in 12C with three power banks and no particular hurry. Across the aisle, a toddler’s tablet dies over Cleveland.'],
+even:['Even Money',4479,'ask','','','He tells one person about his luck, the most careful man he knows. Then he lays a chip on twenty-three to prove it.'],
+rawr:['Rawr Means I’m Sorry',7952,'ask','','','Dale apologizes to ticket gates and vending machines. Then he wakes with the worst hangover of his life in a small Japanese coastal town, and his hands look wrong.'],
+mystery:['A Surprise',0,'ask','','','I’m not telling you the title, the length, or what it’s about. Ask, and you’ll find out when you open it.'],
+thin:['The Thin Book',5578,'ask','','','In Sallow, you may take from the store only what you’ve once made by hand. Judith has come home for her mother’s funeral, and they’re reading her mother’s book aloud.'],
+fear:['Fearfully and Wonderfully Made',648,'ask','','','His daughter’s new passport came with the wrong letter on it. In the garage, the machine has been finished since Tuesday, waiting for him to decide where to go first.'],
+hold:['Please Hold',287,'ask','','','A caller, aged thirteen months, reports that the big ones are talking and nobody is looking. Chaos Dispatch advises throwing the noodles.'],
+tool:['Tool Accountability',7923,'ask','','','Sione has been billed for three titanium wrenches lost at the bottom of the Pacific in five weeks. He isn’t allowed to tell you any of this.'],
+adj:['Reasonable Adjustments',894,'ask','','','HR has updated the wellbeing policy for colleagues who have experienced a change in circumstances. Doug’s door is still being scratched from the inside.'],
+wolves:['How the Herd Remembers Its Wolves',2905,'ask','','','Three centuries out with no predators aboard, a generation ship’s biologist logs a startle reflex of exactly zero. She flags it as a sensor fault.'],
+kind:['Choose Kindly',6000,'ask','','','You’re ten minutes early for a job interview, there’s a bus ticket out of town in your coat, and a stranger’s clementines just hit the curb.',null,'An interactive story you play in a browser.']};
+const T={q:'I could use more…',o:[
+['Laughter',{q:'What kind of funny?',o:[
+ ['People in over their heads',{q:'How do they get there?',o:[['Total confidence and a foam sword','hit'],['One drink too many','rawr'],['Someone else’s lost wrenches','tool']]}],
+ ['Institutions doing their best',{q:'Whose paperwork?',o:[['Human Resources','adj'],['Babies, obviously','hold']]}]]}],
+['Safety',{q:'What does safe feel like?',o:[
+ ['Being looked after',{q:'By whom?',o:[['People who take odd letters seriously','wood'],['A house that needs fixing up','school'],['Something with tentacles','fluffy']]}],
+ ['The world being a little kinder than I thought',{q:'Where should we look?',o:[['On the subway','reach'],['Under glass, in the snow','mango']]}]]}],
+['Wonder',{q:'Where do you want to find it?',o:[
+ ['Right here, just out of sight',{q:'Through which door?',o:[['A fair with no sign','fair'],['A town with its own rules','thin'],['A page where I choose','kind']]}],
+ ['Further out than I can see',{q:'How much do you want to know first?',o:[['That it’s light-years away','recv'],['Nothing. Surprise me','mystery']]}]]}],
+['Courage',{q:'What are you up against?',o:[
+ ['Something bigger than me',{q:'Which machine?',o:[['The assistant in my kitchen','pest'],['The one that runs the city','relay'],['My own chain of command','made']]}],
+ ['Something closer to home',{q:'How close?',o:[['My sister’s awful boyfriend','tatt'],['Me. I’m afraid to be bad at things','boot']]}]]}],
+['A good cry',{q:'Who do you want beside you?',o:[
+ ['Someone who carries it quietly',{q:'What are they carrying?',o:[['A secret in a war','flinch'],['Three spare batteries','ground'],['A letter that’s wrong','fear']]}],
+ ['Someone who’s been at the game too long',{q:'Which game?',o:[['Roulette','even'],['Espionage','spin']]}]]}],
+['A little dread',{q:'What’s gone wrong?',o:[
+ ['The numbers',{q:'Which numbers?',o:[['The country’s','reas'],['The herd’s','wolves'],['There are suddenly no errors at all','exit']]}],
+ ['The people in charge',{q:'Who’s in charge?',o:[['The company I signed with','cap'],['The Creator','wai']]}]]}]]};
+const $=i=>document.getElementById(i),steps=$('steps');let path=[];
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const mins=w=>{if(!w)return 'length unknown';const m=Math.max(1,Math.round(w/240));return m>=100?'about '+(m/60).toFixed(1)+' hours':'about '+m+' min'};
+const tag={free:'free',buy:'in a book',soon:'coming',ask:'ask me'};
+const routes={};T.o.forEach((a,i)=>a[1].o.forEach((b,j)=>b[1].o.forEach((c,k)=>routes[c[1]]=[i,j,k])));
+function btn(id){const b=el('button','link leaf',S[id][0]);b.append(el('small','',tag[S[id][2]]+', '+mins(S[id][1])));b.onclick=()=>go(routes[id],true);return b}
+function result(id){const [title,w,lane,label,url,hook,cover,extra]=S[id],r=el('section');r.id='result';r.tabIndex=-1;
+ if(cover){const i=el('img');i.src='/assets/images/'+cover;i.alt='Cover for '+title;i.onload=wires;r.append(i)}
+ const d=el('div');r.append(d);d.append(el('h2','',title),el('p','meta',mins(w)+(extra?'. '+extra:'')),el('p','hook',hook));
+ if(lane==='free'||lane==='buy'){const a=el('a','cta',label);a.href=url;a.target='_blank';a.rel='noopener';d.append(a)}
+ else if(lane==='soon')d.append(el('span','cta soft','Coming: '+label));
+ else{const a=el('a','cta','Ask me for a private reading copy');const ask='The chart sent me to '+(id==='mystery'?'the surprise':title)+'. Could I have a private reading copy?';a.href='mailto:th@thmercer.com?subject='+encodeURIComponent('Reading copy: '+(id==='mystery'?'the surprise':title))+'&body='+encodeURIComponent(ask);d.append(a);
+  const n=el('p','note','If the button doesn’t open your email, write to th@thmercer.com: “'),m=el('span','',ask);n.append(m,'” ');
+  const c=el('button','link','Copy that');c.onclick=async()=>{try{await navigator.clipboard.writeText(m.textContent);c.textContent='Copied'}catch(e){getSelection().selectAllChildren(m)}};n.append(c);d.append(n)}
+ const [i]=routes[id],sib=Object.keys(routes).filter(k=>routes[k][0]===i&&k!==id);
+ sib.sort((x,y)=>'free buy ask soon'.indexOf(S[x][2])-'free buy ask soon'.indexOf(S[y][2])||S[x][1]-S[y][1]);
+ const al=el('div','also','Also for '+T.o[i][0].toLowerCase()+':');sib.slice(0,2).forEach(k=>al.append(btn(k)));d.append(al);
+ const again=el('button','link','Start over');again.onclick=()=>go([],true);d.append(again);return r}
+function go(p,scroll){path=p;steps.replaceChildren();let n=T;
+ for(let lv=0;lv<=path.length;lv++){
+  if(typeof n==='string'){steps.append(result(n));break}
+  const s=el('div','step'+(lv<path.length?' picked':''));const h=el('h2','',n.q);h.tabIndex=-1;s.append(h);const o=el('div','opts');
+  n.o.forEach((x,k)=>{const b=el('button','opt',x[0]);b.setAttribute('aria-pressed',String(path[lv]===k));b.onclick=()=>go([...path.slice(0,lv),k],true);o.append(b)});
+  s.append(o);steps.append(s);if(lv<path.length)n=n.o[path[lv]][1]}
+ drawMap(typeof n==='string'?n:null);wires();
+ if(scroll){const last=steps.lastElementChild,f=last.id==='result'?last:last.querySelector('h2');f.focus({preventScroll:true});f.scrollIntoView({block:last.id==='result'?'center':'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});if(last.id!=='result')last.scrollIntoView({block:'nearest'})}}
+function wires(){const svg=$('wires'),c=$('chart').getBoundingClientRect();svg.replaceChildren();
+ [...steps.children].forEach((s,i)=>{const nx=steps.children[i+1],b=s.querySelector('.opt[aria-pressed="true"]');if(!nx||!b)return;
+  const a=b.getBoundingClientRect(),t=(nx.id==='result'?nx:nx.querySelector('h2')).getBoundingClientRect(),o=s.getBoundingClientRect();
+  const x1=a.left+a.width/2-c.left,y1=a.bottom-c.top,yb=o.bottom-c.top,x2=t.left+t.width/2-c.left,y2=t.top-c.top-5,m=(yb+y2)/2;
+  if(a.bottom<o.bottom-4)return line(`M${x2} ${yb+6}V${y2}`);
+  line(`M${x1} ${y1}V${m}H${x2}V${y2}`);});
+ function line(d){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);svg.append(p)}}
+function drawMap(cur){const m=$('needs');m.replaceChildren();T.o.forEach(a=>{const g=el('div');g.append(el('h3','',a[0]));a[1].o.forEach(b=>{const r=el('div','branch');r.append(el('p','',b[0]));b[1].o.forEach(c=>{const l=btn(c[1]);if(c[1]===cur)l.setAttribute('aria-current','true');r.append(l)});g.append(r)});m.append(g)})}
+addEventListener('resize',wires);document.fonts&&document.fonts.ready.then(wires);
+go([],false);
+</script>
+</body>
+</html>
