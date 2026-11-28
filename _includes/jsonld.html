@@ -8,6 +8,7 @@
     essay layout              BlogPosting
     front matter `book:`      Book (Moral Arithmetic, Relay)
     about layout              ProfilePage + one node per published credit
+    front matter list_credits one node per published credit (/books/)
   Front matter `trailer:` adds a VideoObject (the YouTube book trailer).
   Redirect stubs (robots / canonical_url set) and the 404 page get none.
 {% endcomment %}
@@ -69,7 +70,7 @@
 {%- endcapture -%}
 
 {%- capture credit_nodes -%}
-{%- if page.layout == 'about' -%}
+{%- if page.layout == 'about' or page.list_credits -%}
 {%- assign credits = site.data.publications | where: "status", "out" -%}
 {%- for pub in credits -%}
 {%- if pub.landing -%}{%- assign credit_url = pub.landing | absolute_url -%}{%- else -%}{%- assign credit_url = nil -%}{%- endif -%}

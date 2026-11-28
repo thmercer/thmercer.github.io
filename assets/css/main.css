@@ -492,6 +492,31 @@ button {
   background: var(--color-surface);
 }
 
+/* Home page books: a stack of strips under one section heading. The
+   section owns the spacing, so the strips drop their own outer margins. */
+.book-shelf {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.book-shelf .book-strip {
+  margin: 0;
+}
+
+.book-shelf .work-section-heading {
+  margin-bottom: var(--space-2);
+}
+
+.book-strip-cover-link {
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.home-more {
+  margin-top: var(--space-8);
+}
+
 .book-strip-cover {
   width: clamp(64px, 14vw, 88px);
   height: auto;
@@ -1375,6 +1400,23 @@ button.cta-link:hover {
   padding-top: 0;
 }
 
+/* /books/: the featured books stack, so drop the doubled rule between
+   them (each block carries its own top and bottom border). */
+.books-page .feature-block + .feature-block {
+  border-top: none;
+}
+
+/* A list's last item (or a feature block) already ends in a rule, so a
+   section heading right after it drops its own top rule instead of
+   doubling it. */
+.post-list + .work-section-heading,
+.pub-list + .work-section-heading,
+.feature-block + .work-section-heading {
+  border-top: none;
+  margin-top: var(--space-8);
+  padding-top: 0;
+}
+
 /* Publications */
 .pub-list {
   list-style: none;
@@ -2095,10 +2137,9 @@ button.cta-link:hover {
   }
 
   /* On mobile the nav is one horizontal row that scrolls rather than
-     wrapping to a second line — five items (incl. "Moral Arithmetic") don't
-     fit across a phone. Where the labels do fit (~475px up) it's an ordinary
-     row; below that the last item is clipped at the screen edge as the
-     scroll cue. The negative inline margin bleeds the strip to the viewport
+     wrapping to a second line. The four current labels fit across a 360px
+     phone; if a longer label is added and they stop fitting, the last item
+     is clipped at the screen edge as the scroll cue. The negative inline margin bleeds the strip to the viewport
      edge so a clipped item reads as "keep swiping", not broken layout, and
      padding-inline pulls the first item back to the page gutter. */
   .site-nav {

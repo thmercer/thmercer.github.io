@@ -43,10 +43,15 @@
   // /l/<slug>/ redirects land here as ?via=<slug>. Record the link, not the
   // landing page, so back-matter and campaign signups get their own origin
   // in litagent's signup-origins card (source_page is otherwise page.url).
+  // On-site links to /free/ (the end-of-post prompt, home, writing) carry
+  // ?from=<page path> instead, recorded as that path, so a signup credits
+  // the story that sent the reader rather than /free/. via wins if both.
   if (form) {
     var via = /[?&]via=([a-z0-9-]{1,40})(?:&|$)/.exec(window.location.search);
+    var from = /[?&]from=(\/[a-z0-9\/-]{0,100})(?:&|$)/.exec(window.location.search);
     var sourceField = form.querySelector('input[name="fields[source_page]"]');
     if (via && sourceField) sourceField.value = '/l/' + via[1] + '/';
+    else if (from && sourceField) sourceField.value = from[1];
   }
 
   if (form) {

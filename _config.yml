@@ -12,6 +12,25 @@ plugins:
 # rendered by _includes/seo.html rather than jekyll-seo-tag, so posts can carry
 # a search title distinct from their h1 and the page emits one JSON-LD graph.
 
+# The signup reward (reader magnet). Every page that pitches the mailing list
+# reads these, so swapping the reward is an edit here. Restart `jekyll serve`
+# after changing it (_config.yml isn't reloaded). Not covered, edit by hand:
+# free.html's front matter (seo_title, description, image) and the
+# MailerLite automation that actually delivers the files.
+magnet:
+  title: "Pest Control"
+  cover: /assets/images/pest-control-cover.webp
+  cover_alt: "Pest Control by T. H. Mercer, cover"
+  cover_width: 600
+  cover_height: 894
+  # Where the same text reads free on the site; blank if it doesn't.
+  read_url: /2026/pest-control/
+  # "Subscribe and I'll send you ___." and "new subscribers get ___."
+  offer: "<em>Pest Control</em>, a full short story, as a PDF and ePUB to keep"
+  gets: "<em>Pest Control</em> as a PDF and ePUB to keep"
+  button: "Subscribe &amp; get the story"
+  success_text: "Check your inbox. Both formats are on their way."
+
 # Set true to show Free / In Anthology badges on the Fiction listing (Option A mockup).
 fiction_availability_badges: true
 

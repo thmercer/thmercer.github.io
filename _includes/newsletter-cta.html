@@ -1,15 +1,21 @@
+{% comment %}
+  End-of-post signup prompt. The link carries ?from=<this page> so a signup
+  on /free/ records the post that sent the reader (mailerlite-form.html
+  reads it into source_page), not just /free/.
+{% endcomment %}
+{% assign m = site.magnet %}
 <aside class="newsletter-cta" aria-label="Mailing list">
   <img
     class="newsletter-cta-cover"
-    src="{{ '/assets/images/pest-control-cover.webp' | relative_url }}"
-    alt="Pest Control by T. H. Mercer, cover"
-    width="600"
-    height="894"
+    src="{{ m.cover | relative_url }}"
+    alt="{{ m.cover_alt }}"
+    width="{{ m.cover_width }}"
+    height="{{ m.cover_height }}"
     loading="lazy"
     decoding="async"
   >
   <div class="newsletter-cta-inner">
-    <p class="newsletter-cta-text">Subscribe to hear when there's a new story out. <em>Pest Control</em> &mdash; a full short story &mdash; is yours to keep, PDF and ePUB.</p>
-    <a href="{{ '/free/' | relative_url }}" class="btn-primary">Subscribe &amp; get the story</a>
+    <p class="newsletter-cta-text">Subscribe to hear when there's a new story out, and I'll send you {{ m.offer }}.</p>
+    <a href="{{ '/free/' | relative_url }}?from={{ page.url }}" class="btn-primary">{{ m.button }}</a>
   </div>
 </aside>

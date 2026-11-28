@@ -1,9 +1,9 @@
 ---
-last_modified_at: 2026-11-10
+last_modified_at: 2026-11-27
 layout: default
 ---
 
-<h1 class="sr-only">T. H. Mercer — speculative fiction and essays</h1>
+<h1 class="sr-only">T. H. Mercer — speculative fiction</h1>
 
 <section class="hero-panel">
   <p class="hero-line hero-line--quiet">Stories where things get hard. People who rise to meet them.</p>
@@ -27,41 +27,47 @@ layout: default
     <div class="feature-actions">
       <a href="{{ '/2026/pest-control/' | relative_url }}" class="btn-primary">Read the story</a>
     </div>
-    <p class="feature-more">The <a href="{{ '/free/' | relative_url }}">mailing list</a> is where I announce new stories. Subscribers also get <em>Pest Control</em> as a PDF and ePUB.</p>
+    <p class="feature-more">The <a href="{{ '/free/' | relative_url }}?from=/">mailing list</a> is where I announce new stories, and new subscribers get {{ site.magnet.gets }}.</p>
   </div>
 </section>
 
-{% assign ma = site.data.publications | where: "title", "Moral Arithmetic" | first %}
-{% if ma %}
-<section class="book-strip" aria-labelledby="home-ma-title">
-  <img
-    class="book-strip-cover"
-    src="{{ ma.cover | relative_url }}"
-    alt="Moral Arithmetic: Stories by T. H. Mercer, book cover"
-    width="88"
-    height="144"
-    loading="lazy"
-    decoding="async"
-  >
-  <div class="book-strip-body">
-    {% if ma.date_label %}
-    <p class="book-strip-label">{{ ma.date_label }}</p>
-    {% endif %}
-    <h2 id="home-ma-title" class="book-strip-title">
-      <a href="{{ ma.landing | relative_url }}">{{ ma.title }}</a>
-    </h2>
-    {% if ma.hook %}
-    <p class="book-strip-hook">{{ ma.hook }}</p>
-    {% endif %}
+{% comment %}
+  Books: one strip per publications.yml entry with `featured: true`, the
+  same entries as /books/. Kept visually secondary to the free story above
+  (DESIGN.md, Book strip). No dated post list here: the home page is a
+  front door, not a blog index. Stories and essays have their own pages.
+{% endcomment %}
+{% assign books = site.data.publications | where: "featured", true %}
+{% if books.size > 0 %}
+<section class="book-shelf" aria-labelledby="home-books-title">
+  <h2 id="home-books-title" class="work-section-heading">Books</h2>
+  {% for b in books %}
+  <div class="book-strip">
+    <a href="{{ b.landing | relative_url }}" class="book-strip-cover-link" tabindex="-1" aria-hidden="true">
+      <img
+        class="book-strip-cover"
+        src="{{ b.cover | relative_url }}"
+        alt=""
+        width="88"
+        height="137"
+        loading="lazy"
+        decoding="async"
+      >
+    </a>
+    <div class="book-strip-body">
+      {% if b.date_label %}
+      <p class="book-strip-label">{{ b.date_label }}</p>
+      {% endif %}
+      <h3 class="book-strip-title">
+        <a href="{{ b.landing | relative_url }}">{{ b.title }}</a>
+      </h3>
+      {% if b.hook %}
+      <p class="book-strip-hook">{{ b.hook }}</p>
+      {% endif %}
+    </div>
   </div>
+  {% endfor %}
 </section>
 {% endif %}
 
-<h2 class="work-section-heading">Latest writing</h2>
-
-{% assign latest_stories = site.posts | where: "layout", "story" %}
-{% assign latest_essays = site.posts | where: "layout", "essay" %}
-{% assign latest = latest_stories | concat: latest_essays | sort: "date" | reverse %}
-{% include writing-links.html posts=latest %}
-
-<p class="site-intro">More stories are always in the works. Browse it all, with a line on each, on <a href="{{ '/writing/' | relative_url }}">Writing</a>.</p>
+<p class="site-intro home-more">More to read: <a href="{{ '/writing/' | relative_url }}">all stories</a>, free and in anthologies.</p>

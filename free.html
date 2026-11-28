@@ -14,19 +14,19 @@ image_alt: "Pest Control, a free short story by T. H. Mercer"
   <section class="subscribe-signup" aria-labelledby="sub-heading">
     <img
       class="subscribe-signup-cover"
-      src="{{ '/assets/images/pest-control-cover.webp' | relative_url }}"
-      alt="Pest Control by T. H. Mercer, cover"
-      width="600"
-      height="894"
+      src="{{ site.magnet.cover | relative_url }}"
+      alt="{{ site.magnet.cover_alt }}"
+      width="{{ site.magnet.cover_width }}"
+      height="{{ site.magnet.cover_height }}"
       loading="eager"
       fetchpriority="high"
       decoding="async"
     >
     <div class="subscribe-signup-body">
       <h2 id="sub-heading" class="feature-title">Word when there's a new one</h2>
-      <p class="subscribe-signup-pitch">I email the list when a new story is out — where to read it, what it is. Only when there's something worth sending, rarely more than once a month. Subscribe and I'll send you <em>Pest Control</em>, a full short story, as a PDF and ePUB to keep.</p>
-      {% include mailerlite-form.html success_text="Check your inbox. Both formats are on their way." %}
-      <p class="subscribe-helper">No spam. Unsubscribe anytime with one click. <em>Pest Control</em> is also <a href="{{ '/2026/pest-control/' | relative_url }}">free to read on the site</a>.</p>
+      <p class="subscribe-signup-pitch">I email the list when a new story is out — where to read it, what it is. Only when there's something worth sending, rarely more than once a month. Subscribe and I'll send you {{ site.magnet.offer }}.</p>
+      {% include mailerlite-form.html success_text=site.magnet.success_text %}
+      <p class="subscribe-helper">No spam. Unsubscribe anytime with one click.{% if site.magnet.read_url and site.magnet.read_url != "" %} <em>{{ site.magnet.title }}</em> is also <a href="{{ site.magnet.read_url | relative_url }}">free to read on the site</a>.{% endif %}</p>
     </div>
   </section>
 </div>

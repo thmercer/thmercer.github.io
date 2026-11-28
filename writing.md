@@ -1,30 +1,39 @@
 ---
+last_modified_at: 2026-11-27
 layout: default
-title: Writing
+title: Stories
 permalink: /writing/
-seo_title: "Free Short Stories and Essays | T. H. Mercer"
-description: "Free speculative fiction by T. H. Mercer: short stories including Pest Control, Within Reach, and Exit Conditions, plus essays. No email required."
+seo_title: "Short Stories by T. H. Mercer: Free to Read and in Anthologies"
+description: "Speculative short fiction by T. H. Mercer: stories free to read on the site, including Pest Control and Within Reach, plus anthology and magazine credits."
 page_type: CollectionPage
+# Emits a JSON-LD node per published credit (see _includes/jsonld.html).
+list_credits: true
 ---
 
-<h1 class="sr-only">Writing — T. H. Mercer</h1>
+<h1 class="sr-only">Stories — T. H. Mercer</h1>
 
-<p class="site-intro">Everything here is free to read, right now. For anthology credits and the debut collection <em>Moral Arithmetic</em>, see <a href="/about/#publications">Publications</a>.</p>
+<p class="site-intro">All my short fiction: the stories you can read here free, right now, and the ones in anthologies and magazines. For the collection <em>Moral Arithmetic</em> and the serial <em>Relay</em>, see <a href="/books/">Books</a>.</p>
 
-<p class="site-intro">Currently serializing <a href="/relay/"><em>Relay</em></a>, a near-future novella — new chapter every Friday, free on Wattpad, Lantern, and Scribble Hub.</p>
-
-<h2 class="work-section-heading">Stories</h2>
+<h2 class="work-section-heading">Free to read here</h2>
 
 {% assign story_posts = site.posts | where: "layout", "story" %}
 {% assign onsite_posts = story_posts | where_exp: "p", "p.link == nil" | sort: "date" | reverse %}
 {% assign gated_posts = story_posts | where_exp: "p", "p.link != nil" | sort: "date" | reverse %}
 {% assign posts = onsite_posts | concat: gated_posts %}
-{% include post-list.html posts=posts show_badge=true show_reprint=true empty="Stories forthcoming." %}
+{% include post-list.html posts=posts show_reprint=true empty="Stories forthcoming." %}
 
-<h2 class="work-section-heading">Essays</h2>
-<p class="site-intro">Occasional long-form pieces — on writing, publishing, and whatever won't stay in the margins.</p>
+{% assign pubs = site.data.publications | where_exp: "p", "p.featured != true" %}
+{% assign pubs_out = pubs | where: "status", "out" | sort: "date" | reverse %}
+{% assign pubs_soon = pubs | where_exp: "p", "p.status != 'out'" | sort: "date" %}
 
-{% assign essay_posts = site.posts | where: "layout", "essay" %}
-{% include post-list.html posts=essay_posts empty="Essays forthcoming." %}
+{% if pubs_out.size > 0 %}
+<h2 class="work-section-heading">In anthologies and magazines</h2>
+{% include pub-entry.html pubs=pubs_out heading_level="h3" %}
+{% endif %}
 
-<p class="fiction-newsletter-note">I announce new stories on the <a href="/free/">mailing list</a>, and new subscribers get <em>Pest Control</em> as a PDF and ePUB to keep. For the debut collection and anthology credits, see <a href="/about/#publications">Publications</a>.</p>
+{% if pubs_soon.size > 0 %}
+<h2 class="work-section-heading">Coming soon</h2>
+{% include pub-entry.html pubs=pubs_soon heading_level="h3" %}
+{% endif %}
+
+<p class="fiction-newsletter-note">I announce new stories on the <a href="/free/?from=/writing/">mailing list</a>, and new subscribers get {{ site.magnet.gets }}. I also write the occasional <a href="/essays/">essay</a>.</p>

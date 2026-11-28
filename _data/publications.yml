@@ -1,4 +1,4 @@
-# status: out | preorder | forthcoming — drives the grouping on /about/#publications.
+# status: out | preorder | forthcoming — drives the grouping on /writing/ (Stories). featured: true entries are books (/books/, home).
 # Keep it current; it's the one field that goes stale on its own.
 #
 # Dialect (litagent's sitedata.py line reader, not a general YAML parser).

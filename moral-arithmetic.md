@@ -108,8 +108,8 @@ For readers of Ted Chiang's *Stories of Your Life and Others* and Emily St. John
 
 <section class="collection-signup" aria-labelledby="signup-heading">
   <h2 id="signup-heading" class="feature-title">Word when there's a new one</h2>
-  <p class="collection-signup-pitch">The mailing list is where I announce new stories: where to read them, what they are. Rarely more than once a month. Subscribe and I'll send you <em>Pest Control</em>, a full short story, as a PDF and ePUB to keep.</p>
-  {% include mailerlite-form.html success_text="Check your inbox. Both formats are on their way." %}
+  <p class="collection-signup-pitch">The mailing list is where I announce new stories: where to read them, what they are. Rarely more than once a month. Subscribe and I'll send you {{ site.magnet.offer }}.</p>
+  {% include mailerlite-form.html success_text=site.magnet.success_text %}
   <p class="subscribe-helper">No spam. Unsubscribe anytime with one click.</p>
 </section>
 

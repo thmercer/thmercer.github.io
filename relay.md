@@ -107,7 +107,7 @@ It told her the client wanted to look gentle, but she took the tangerine and let
 
 <section class="collection-signup" aria-labelledby="signup-heading">
   <h2 id="signup-heading" class="feature-title">Hear when the next one starts</h2>
-  <p class="collection-signup-pitch">The mailing list is where I announce new stories, and what comes after <em>Relay</em>. Rarely more than once a month. Subscribe and I'll send you <em>Pest Control</em>, a full short story, as a PDF and ePUB to keep.</p>
-  {% include mailerlite-form.html success_text="Check your inbox. Both formats are on their way." %}
+  <p class="collection-signup-pitch">The mailing list is where I announce new stories, and what comes after <em>Relay</em>. Rarely more than once a month. Subscribe and I'll send you {{ site.magnet.offer }}.</p>
+  {% include mailerlite-form.html success_text=site.magnet.success_text %}
   <p class="subscribe-helper">No spam. Unsubscribe anytime with one click.</p>
 </section>

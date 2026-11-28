@@ -81,7 +81,7 @@ Posts use one of three layouts:
 | `story` | Free fiction on site | `ShortStory` | `Title \| Free Short Story by T. H. Mercer` |
 | `anthology` | Paid anthology credit (no story text) | `ShortStory` (`isAccessibleForFree: false`) | `Title \| Short Story by T. H. Mercer` |
 
-The home page title is `T. H. Mercer | <tagline>` (`tagline` in `_config.yml`). The About page emits `ProfilePage` (main entity: the person) plus one node per published credit in `_data/publications.yml`. Pages with a `book:` block (Moral Arithmetic, Relay) emit a `Book`, and a `trailer:` block adds a `VideoObject`. Story and essay nodes carry `wordCount` (from `word_count`, else counted from the body), `datePublished`, `dateModified` (from `last_modified_at`, else the post date) and the page's link-preview image. Redirect stubs and the 404 page emit no JSON-LD.
+The home page title is `T. H. Mercer | <tagline>` (`tagline` in `_config.yml`). The About page emits `ProfilePage` (main entity: the person) plus one node per published credit in `_data/publications.yml`; `/writing/` emits the same credit nodes (front matter `list_credits: true`). Pages with a `book:` block (Moral Arithmetic, Relay) emit a `Book`, and a `trailer:` block adds a `VideoObject`. Story and essay nodes carry `wordCount` (from `word_count`, else counted from the body), `datePublished`, `dateModified` (from `last_modified_at`, else the post date) and the page's link-preview image. Redirect stubs and the 404 page emit no JSON-LD.
 
 **SEO front matter (any page or post, all optional)**
 
@@ -91,7 +91,7 @@ The home page title is `T. H. Mercer | <tagline>` (`tagline` in `_config.yml`). 
 - `robots` — e.g. `noindex` (used on `/arc/`, which redirects off-site).
 - `canonical_url` — absolute URL when the page duplicates another (redirect stubs). Also set `sitemap: false` on those.
 - `heading` — visible `<h1>` on the About layout (defaults to the site title).
-- `last_modified_at` — date of the last real content change; becomes the sitemap `<lastmod>` (and `dateModified` / `article:modified_time` on posts). Set it by hand when a page's content changes, not for template or styling tweaks. GitHub Pages' default build doesn't allow `jekyll-last-modified-at`, so nothing sets it automatically. `/` and `/about/` list every post, so bump theirs whenever a post is published.
+- `last_modified_at` — date of the last real content change; becomes the sitemap `<lastmod>` (and `dateModified` / `article:modified_time` on posts). Set it by hand when a page's content changes, not for template or styling tweaks. GitHub Pages' default build doesn't allow `jekyll-last-modified-at`, so nothing sets it automatically. `/writing/` (Stories) and `/essays/` list every post of their kind, so bump the matching one whenever a post is published.
 - `page_type` — schema.org WebPage subtype (`CollectionPage`, `ContactPage`); default `WebPage`.
 - `book` — on a book landing page: `publication` (title in `_data/publications.yml`, which supplies date, cover, hook and retail link), plus optional `alternate_name`, `genre`, `free`, `same_as` (list), `parts` (list of story titles), `editions` (list of `format` — a schema.org BookFormatType such as `Paperback`, `Hardcover`, `EBook` — plus optional `isbn`; emitted as `workExample`).
 - `trailer` — YouTube book trailer: `id`, `poster` (local image), `duration` (human, e.g. "1 min 11 s"), `duration_iso` (e.g. `PT1M11S`), `upload_date`. Feeds the click-to-load embed (`{% include trailer.html id=page.trailer.id … %}`) and adds a `VideoObject` to the page's JSON-LD graph.
@@ -109,11 +109,22 @@ Author name, alternate spellings, bio and profile URLs (`sameAs`) come from `aut
 
 Every post is linked from several pages automatically, so a new post needs no manual linking:
 
-- **Home** ("Latest writing") and **About** ("Free to read") list every story and essay, newest first, via `_includes/writing-links.html` (title, kind, word count, date).
-- **Each post** ends with "More from T. H. Mercer" (`_includes/more-writing.html`): three posts of the other kind (essays show stories, stories show essays), plus links to Writing and Relay. The pick rotates by the post's position, so no post is permanently left out when one kind has more than three.
-- **Writing** lists everything with its `listing_hook`.
+- **Stories** (`/writing/`, labelled Stories in the nav) lists every on-site story with its `listing_hook`, then every anthology and magazine credit and forthcoming credit from `_data/publications.yml`.
+- **Essays** (`/essays/`, linked from the footer, About and the foot of Stories; not in the nav) lists every essay.
+- **Home** has no post list, by design: it's the free-story hero, then one strip per book (`featured: true` in `_data/publications.yml`), then a link to Stories.
+- **Each post** ends with "More stories" (`_includes/more-writing.html`): up to three other stories, never essays (the site's reader is a fiction reader; see PRODUCT.md), plus links to Writing and Relay. The pick rotates by the post's position, so no story is permanently left out once there are more than three.
+- **Books** (`/books/`) lists only books: the `featured: true` entries in `_data/publications.yml`. Mark a new book (the free collection, a *Woodsboro* novella) `featured: true` and it appears here and on Home. Anthology credits are on Stories. About used to hold the publications list; `/about/#publications` forwards to `/books/`.
 
 Contextual links inside essay prose are added by hand (for example, *A Quarter for the Bus* and *The Side That Costs Nothing* link to each other).
+
+### Mailing list offer and signup sources
+
+The signup reward is set once, under `magnet` in `_config.yml` (title, cover, the "I'll send you ___" phrases, button label, success message). The end-of-post prompt, `/free/`, `/relay/`, `/moral-arithmetic/`, Home, Writing and About all read it. To change the reward, edit `magnet`, then by hand: `free.html`'s front matter (`seo_title`, `description`, `image`) and the MailerLite automation that delivers the files.
+
+Every form sends a hidden `source_page`, which litagent's signup-origins card groups by. It is the page the form sits on, except:
+
+- `/l/<slug>/` redirects land on `/free/?via=<slug>`, recorded as `/l/<slug>/`.
+- On-site links to `/free/` carry `?from=<page path>` (for example `/free/?from=/2026/pest-control/`), recorded as that path, so a signup credits the story that sent the reader. Add `?from=` to any new in-site link to `/free/`.
 
 ### Retail and affiliate links
 
@@ -121,13 +132,13 @@ Retail links come from `url` in `_data/publications.yml`. Pass them through `_in
 
 ### After publishing
 
-1. Bump `last_modified_at` on any page whose content changed, and on `/` and `/about/` when a post is added (they list every post).
+1. Bump `last_modified_at` on any page whose content changed, on `/writing/` or `/essays/` when a post is added, and on `/writing/` (credits) or `/books/` (featured books) when `_data/publications.yml` changes.
 2. Once GitHub Pages has deployed, submit the new or changed URLs to IndexNow (Bing and other engines; Google ignores it). The key file `80aeb3d86b225fab25fdc07303b4c72b.txt` lives at the site root. A 200 or 202 response means accepted.
 
    ```bash
    curl -X POST https://api.indexnow.org/indexnow \
      -H "Content-Type: application/json; charset=utf-8" \
-     -d '{"host":"thmercer.com","key":"80aeb3d86b225fab25fdc07303b4c72b","keyLocation":"https://thmercer.com/80aeb3d86b225fab25fdc07303b4c72b.txt","urlList":["https://thmercer.com/2026/new-post/","https://thmercer.com/","https://thmercer.com/about/","https://thmercer.com/writing/"]}'
+     -d '{"host":"thmercer.com","key":"80aeb3d86b225fab25fdc07303b4c72b","keyLocation":"https://thmercer.com/80aeb3d86b225fab25fdc07303b4c72b.txt","urlList":["https://thmercer.com/2026/new-post/","https://thmercer.com/","https://thmercer.com/writing/","https://thmercer.com/essays/"]}'
    ```
 
 3. For Google, use URL Inspection → Request indexing in Search Console for pages that matter.
