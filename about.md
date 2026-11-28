@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-11-27
+last_modified_at: 2026-11-28
 layout: about
 title: About
 heading: "About T. H. Mercer"
@@ -17,7 +17,7 @@ If you've ever dog-eared a Pratchett for the footnotes, or stayed up past midnig
 
 New here? Start with the free [stories](/writing/). Every one reads free, right now. I also write the occasional [essay](/essays/).
 
-My debut collection is [*Moral Arithmetic*](/moral-arithmetic/), and [*Relay*](/relay/) is a novella out as a free serial. My stories have also appeared in *Space & Time* and in anthologies from Raconteur Press and Dragon Soul Press. The full list, with where to find each one, is on [Books](/books/).
+My debut collection is [*Moral Arithmetic*](/moral-arithmetic/), and [*Relay*](/relay/) is a novella out as a free serial. My stories have also appeared in *Space & Time* and in anthologies from Raconteur Press and Dragon Soul Press. The full list, with where to find each one, is on [Stories](/writing/).
 
 The [mailing list](/free/?from=/about/) is where I say when there's a new story out, and new subscribers get {{ site.magnet.gets }}.
 
