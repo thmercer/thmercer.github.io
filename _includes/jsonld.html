@@ -65,7 +65,7 @@
 
 {%- capture video_node -%}
 {%- if page.trailer -%}
-,{"@type":"VideoObject","@id":{{ canonical | append: '#trailer' | jsonify }},"name":{{ page.title | append: ' trailer' | jsonify }},"description":{{ 'Book trailer for ' | append: page.title | append: ' by ' | append: author_name | append: '.' | jsonify }},"thumbnailUrl":{{ page.trailer.poster | absolute_url | jsonify }},"uploadDate":{{ page.trailer.upload_date | date: "%Y-%m-%d" | jsonify }},"duration":{{ page.trailer.duration_iso | jsonify }},"embedUrl":{{ 'https://www.youtube.com/embed/' | append: page.trailer.id | jsonify }},"url":{{ 'https://www.youtube.com/watch?v=' | append: page.trailer.id | jsonify }},"inLanguage":"en","author":{"@id":{{ person_id | jsonify }}}{% if main_id %},"about":{"@id":{{ main_id | jsonify }}}{% endif %}}
+,{"@type":"VideoObject","@id":{{ canonical | append: '#trailer' | jsonify }},"name":{{ page.title | append: ' trailer' | jsonify }},"description":{{ 'Book trailer for ' | append: page.title | append: ' by ' | append: author_name | append: '.' | jsonify }},"thumbnailUrl":{{ page.trailer.poster | absolute_url | jsonify }},"uploadDate":{{ page.trailer.upload_date | date_to_xmlschema | jsonify }},"duration":{{ page.trailer.duration_iso | jsonify }},"embedUrl":{{ 'https://www.youtube.com/embed/' | append: page.trailer.id | jsonify }},"url":{{ 'https://www.youtube.com/watch?v=' | append: page.trailer.id | jsonify }},"inLanguage":"en","author":{"@id":{{ person_id | jsonify }}}{% if main_id %},"about":{"@id":{{ main_id | jsonify }}}{% endif %}}
 {%- endif -%}
 {%- endcapture -%}
 
