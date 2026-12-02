@@ -113,7 +113,7 @@ Every post is linked from several pages automatically, so a new post needs no ma
 - **Essays** (`/essays/`, linked from the footer, About and the foot of Stories; not in the nav) lists every essay.
 - **Home** has no post list, by design: it's the free-story hero, then one strip per book (`featured: true` in `_data/publications.yml`), then a link to Stories.
 - **Each post** ends with "More stories" (`_includes/more-writing.html`): up to three other stories, never essays (the site's reader is a fiction reader; see PRODUCT.md), plus links to Writing and Relay. The pick rotates by the post's position, so no story is permanently left out once there are more than three.
-- **Books** (`/books/`) lists only books: the `featured: true` entries in `_data/publications.yml`. Mark a new book (the free collection, a *Woodsboro* novella) `featured: true` and it appears here and on Home. Anthology credits are on Stories. About used to hold the publications list; `/about/#publications` forwards to `/books/`.
+- **Books** (`/books/`) lists only books: the `featured: true` entries in `_data/publications.yml`. Mark a new book (the free collection, a *Widerkin* novella) `featured: true` and it appears here and on Home. Anthology credits are on Stories. About used to hold the publications list; `/about/#publications` forwards to `/books/`.
 
 Contextual links inside essay prose are added by hand (for example, *A Quarter for the Bus* and *The Side That Costs Nothing* link to each other).
 
